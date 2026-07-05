@@ -1,0 +1,15 @@
+[Unit]
+Description=Aigues Les Lloses — Streamlit App
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/opt/lloses
+ExecStart=/opt/lloses/venv/bin/streamlit run lloses_app_v8.py
+Restart=always
+RestartSec=5
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target
